@@ -23,6 +23,7 @@ files = []
 develop = false
 
 [package.dependencies]
+arxiv-brand-templates = {git = "https://github.com/arXiv/design-system.git", branch = "master", subdirectory = "templates"}
 bleach = "*"
 fastly = "*"
 fire = "^0.6.0"
@@ -56,8 +57,28 @@ sphinx = ["sphinx", "sphinx-autodoc-typehints", "sphinxcontrib-websupport"]
 [package.source]
 type = "git"
 url = "https://github.com/arXiv/arxiv-base.git"
-reference = "8841f53ba87e1cc4694a7d9e35d6fa5dd0bb240b"
-resolved_reference = "8841f53ba87e1cc4694a7d9e35d6fa5dd0bb240b"
+reference = "41790b97d455b163429bf4087d294f467fc517ca"
+resolved_reference = "41790b97d455b163429bf4087d294f467fc517ca"
+
+[[package]]
+name = "arxiv-brand-templates"
+version = "0.1.0"
+description = "arXiv brand head/header/footer as portable Jinja, installed from git."
+optional = false
+python-versions = ">=3.10"
+groups = ["main"]
+files = []
+develop = false
+
+[package.dependencies]
+jinja2 = ">=3"
+
+[package.source]
+type = "git"
+url = "https://github.com/arXiv/design-system.git"
+reference = "master"
+resolved_reference = "2e18007df31578dc9c4ed9cdc7765986b2654e75"
+subdirectory = "templates"
 
 [[package]]
 name = "ast-serialize"
@@ -3176,4 +3197,4 @@ email = ["email-validator (>=2.0)"]
 [metadata]
 lock-version = "2.1"
 python-versions = "^3.11"
-content-hash = "a73c59ea4ff87d5250f08690145413f60da71a1ac261290e703dd6848edf9bed"
+content-hash = "6da2417e087bcb629093bda50278b3b12f4cf022c5dd2195f309142e8ef0d174"
