@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from flask import Flask, render_template
 from flask_s3 import FlaskS3
 from flask.logging import default_handler
+from sqlalchemy import event
 
 from arxiv.base import Base
 from arxiv.db import configure_db
@@ -27,6 +28,15 @@ def create_web_app(**kwargs) -> Flask: # type: ignore
     app.config.from_object(settings)
 
     app.engine = configure_db(settings) # type: ignore
+    classic_engine = app.engine[0] # type: ignore
+    if classic_engine.dialect.name == "mysql":
+        #every SELECT of this service stops after DB_MAX_EXECUTION_SECONDS (on 2026-12-18 deep
+        #ListRecords pages sorted on for ~30 min after their requests had timed out, lagging the replica by hours)
+        @event.listens_for(classic_engine, "connect")
+        def limit_select_time(dbapi_connection, connection_record): # type: ignore
+            cursor = dbapi_connection.cursor()
+            cursor.execute(f"SET SESSION max_execution_time = {settings.DB_MAX_EXECUTION_SECONDS * 1000}")
+            cursor.close()
 
     Base(app)
 
