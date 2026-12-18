@@ -22,6 +22,11 @@ class Settings(arxiv_base.Settings):
     RECORDS_LIMIT: int=2500
     IDENTIFIERS_LIMIT: int=20000 
 
+    #MySQL ends a SELECT of this service after this long (max_execution_time), below the
+    #request timeout of the Cloud Run service (90 s): otherwise a query goes on after its
+    #request has been given up, and retries pile up on the replica
+    DB_MAX_EXECUTION_SECONDS: int=60
+
     def check(self) -> None:
         """A check and fix up of a settings object."""
         if 'sqlite' in self.CLASSIC_DB_URI:
